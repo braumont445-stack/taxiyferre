@@ -8,6 +8,10 @@ class Taxi {
   String? nombreChofer;
   DateTime? ultimoServicio;
   int? kmUltimoServicio;
+  String? fotoUrl;
+  String? numeroPermiso;
+  String? tipoPermiso; // 'propio' o 'rentado'
+  DateTime? fechaCorte;
 
   Taxi({
     this.id,
@@ -19,6 +23,10 @@ class Taxi {
     this.nombreChofer,
     this.ultimoServicio,
     this.kmUltimoServicio,
+    this.fotoUrl,
+    this.numeroPermiso,
+    this.tipoPermiso,
+    this.fechaCorte,
   });
 
   bool get requiereServicio {
@@ -44,6 +52,10 @@ class Taxi {
       'nombreChofer': nombreChofer,
       'ultimoServicio': ultimoServicio?.toIso8601String(),
       'kmUltimoServicio': kmUltimoServicio,
+      'fotoUrl': fotoUrl,
+      'numeroPermiso': numeroPermiso,
+      'tipoPermiso': tipoPermiso,
+      'fechaCorte': fechaCorte?.toIso8601String(),
     };
   }
 
@@ -60,6 +72,10 @@ class Taxi {
           ? DateTime.parse(map['ultimoServicio'])
           : null,
       kmUltimoServicio: map['kmUltimoServicio'],
+      fotoUrl: map['fotoUrl'],
+      numeroPermiso: map['numeroPermiso'] ?? '',
+      tipoPermiso: map['tipoPermiso'] ?? 'propio',
+      fechaCorte: map['fechaCorte'] != null ? DateTime.parse(map['fechaCorte']) : null,
     );
   }
 }

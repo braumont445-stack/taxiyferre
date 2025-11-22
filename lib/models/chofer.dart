@@ -8,6 +8,8 @@ class Chofer {
   double adeudo;
   List<Abono> abonos;
   bool alCorriente;
+  String? fotoUrl;
+  DateTime? fechaCorte;
 
   Chofer({
     this.id,
@@ -19,6 +21,8 @@ class Chofer {
     required this.adeudo,
     required this.abonos,
     required this.alCorriente,
+    this.fotoUrl,
+    this.fechaCorte,
   });
 
   double get totalAbonado {
@@ -40,6 +44,8 @@ class Chofer {
       'adeudo': adeudo,
       'abonos': abonos.map((a) => a.toMap()).toList(),
       'alCorriente': alCorriente,
+      'fotoUrl': fotoUrl,
+      'fechaCorte': fechaCorte?.toIso8601String(),
     };
   }
 
@@ -57,6 +63,8 @@ class Chofer {
               .toList() ??
           [],
       alCorriente: map['alCorriente'] ?? false,
+      fotoUrl: map['fotoUrl'],
+      fechaCorte: map['fechaCorte'] != null ? DateTime.parse(map['fechaCorte']) : null,
     );
   }
 }

@@ -37,6 +37,17 @@ class DatabaseService {
       // Datos de ejemplo para Choferes
       final sampleChoferes = [
         Chofer(
+          id: 'chofer_karim',
+          nombre: 'KARIM ALEJANDRO LARA CABRERA',
+          fechaInicio: DateTime.now(),
+          numeroTaxi: 'Ntp 1763',
+          domicilio: 'PLUTONIO #49, FRACC JAZMINES',
+          telefono: '311 159 70 74',
+          adeudo: 0.0,
+          abonos: [],
+          alCorriente: true,
+        ),
+        Chofer(
           id: '1',
           nombre: 'Juan Pérez García',
           fechaInicio: DateTime(2023, 1, 15),
@@ -95,6 +106,8 @@ class DatabaseService {
           nombreChofer: 'Juan Pérez García',
           ultimoServicio: DateTime(2024, 9, 1),
           kmUltimoServicio: 45000,
+          numeroPermiso: 'PERM-001',
+          tipoPermiso: 'propio',
         ),
         Taxi(
           id: '2',
@@ -106,6 +119,8 @@ class DatabaseService {
           nombreChofer: 'María González López',
           ultimoServicio: DateTime(2024, 4, 15),
           kmUltimoServicio: 52000,
+          numeroPermiso: 'PERM-002',
+          tipoPermiso: 'rentado',
         ),
         Taxi(
           id: '3',
@@ -115,6 +130,8 @@ class DatabaseService {
           placas: 'DEF-789-F',
           ultimoServicio: DateTime(2024, 10, 10),
           kmUltimoServicio: 38000,
+          numeroPermiso: 'PERM-003',
+          tipoPermiso: 'propio',
         ),
       ];
 

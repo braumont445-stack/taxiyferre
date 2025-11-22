@@ -6,6 +6,7 @@ class Cliente {
   bool creditoActivo;
   double montoCredito;
   List<AbonoCliente> abonos;
+  DateTime? fechaCorte;
 
   Cliente({
     this.id,
@@ -15,6 +16,7 @@ class Cliente {
     required this.creditoActivo,
     required this.montoCredito,
     required this.abonos,
+    this.fechaCorte,
   });
 
   double get totalAbonado {

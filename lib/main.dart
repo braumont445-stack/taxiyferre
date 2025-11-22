@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'services/database_service.dart';
+import 'services/firebase_service.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/choferes_screen.dart';
 import 'screens/taxis_screen.dart';
 import 'screens/clientes_screen.dart';
@@ -11,22 +14,39 @@ import 'screens/servicios_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
+  // Intentar inicializar Firebase primero
+  bool useFirebase = false;
   try {
-    await DatabaseService.init();
+    await Firebase.initializeApp();
+    await FirebaseService.init();
+    useFirebase = true;
     if (kDebugMode) {
-      debugPrint('✅ Base de datos inicializada correctamente');
+      debugPrint('✅ Firebase inicializado correctamente');
     }
   } catch (e) {
     if (kDebugMode) {
-      debugPrint('❌ Error al inicializar base de datos: $e');
+      debugPrint('⚠️  Firebase no disponible, usando Hive como fallback: $e');
+    }
+    // Si Firebase falla, usar Hive
+    try {
+      await DatabaseService.init();
+      if (kDebugMode) {
+        debugPrint('✅ Hive inicializado correctamente como fallback');
+      }
+    } catch (e2) {
+      if (kDebugMode) {
+        debugPrint('❌ Error al inicializar base de datos: $e2');
+      }
     }
   }
   
-  runApp(const RefaApp());
+  runApp(RefaApp(useFirebase: useFirebase));
 }
 
 class RefaApp extends StatelessWidget {
-  const RefaApp({super.key});
+  final bool useFirebase;
+  
+  const RefaApp({super.key, this.useFirebase = false});
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +85,16 @@ class HomeScreen extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.dashboard),
+            tooltip: 'Dashboard - Resumen General',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const DashboardScreen()),
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Padding(
